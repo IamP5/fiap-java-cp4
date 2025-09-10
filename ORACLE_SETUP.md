@@ -50,7 +50,7 @@ Baixe o driver Oracle JDBC (ojdbc.jar)
    - Selecionar `RestauranteFuncionariosApp`
 
 3. **Configurar variáveis de ambiente:**
-   - Na seção **Environment variables**, clicar no ícone de pasta (📁)
+   - Na seção **Environment variables**, clicar no ícone de pasta
    - Clicar em **+** para adicionar nova variável
    - **Name**: `ORACLE_USER` **Value**: `[SEU_RM]` (ex: RM555359)
    - Clicar em **+** novamente
@@ -63,7 +63,7 @@ Baixe o driver Oracle JDBC (ojdbc.jar)
 
 **Executar novamente:**
 - **Run → Run 'RestauranteFuncionariosApp'** (Shift+F10)
-- Ou clicar no botão ▶️ verde na barra superior
+- Ou clicar no botão verde na barra superior
 - Escolher "2. Oracle Database" no menu de seleção
 
 #### Opção B: Configurar no Sistema Operacional
@@ -101,20 +101,20 @@ export ORACLE_PASSWORD=[SUA_SENHA]
 Ao executar o sistema, você verá:
 
 ```
-🔧 Oracle Connection Manager - Configuração:
+Oracle Connection Manager - Configuração:
    URL: jdbc:oracle:thin:@oracle.fiap.com.br:1521:ORCL
    User: [SEU_RM]
-   Password: ✅ CONFIGURADO
+   Password: CONFIGURADO
 ```
 
 Se as credenciais não estiverem configuradas:
 ```
-🔧 Oracle Connection Manager - Configuração:
+Oracle Connection Manager - Configuração:
    URL: jdbc:oracle:thin:@oracle.fiap.com.br:1521:ORCL
-   User: ⚠️  NÃO CONFIGURADO
-   Password: ⚠️  NÃO CONFIGURADO
+   User: NÃO CONFIGURADO
+   Password: NÃO CONFIGURADO
 
-💡 Configure as variáveis de ambiente:
+Configure as variáveis de ambiente:
    ORACLE_USER=[SEU_RM]
    ORACLE_PASSWORD=[SUA_SENHA]
 ```
@@ -176,7 +176,7 @@ Se tudo estiver configurado corretamente, você verá:
 === Sistema de Administração de Funcionários - Oracle Database ===
 ATENÇÃO: Configure suas credenciais Oracle no OracleConnectionManager antes de usar!
 
-✅ Repositórios Oracle criados com sucesso!
+Repositórios Oracle criados com sucesso!
    • OracleFuncionarioRepository: OracleFuncionarioRepository
    • OracleDepartamentoRepository: OracleDepartamentoRepository
 Tabelas do banco de dados inicializadas com sucesso.

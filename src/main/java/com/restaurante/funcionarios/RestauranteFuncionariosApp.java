@@ -47,15 +47,15 @@ public class RestauranteFuncionariosApp {
     }
 
     private void selecionarTipoPersistencia() {
-        System.out.println("🗄️  SELEÇÃO DO TIPO DE PERSISTÊNCIA");
+        System.out.println("SELEÇÃO DO TIPO DE PERSISTÊNCIA");
         System.out.println("Escolha como deseja armazenar os dados:\n");
         
-        System.out.println("1. 💾 Banco em Memória (In-Memory)");
+        System.out.println("1. Banco em Memória (In-Memory)");
         System.out.println("   • Rápido e ideal para testes");
         System.out.println("   • Dados perdidos ao sair da aplicação");
         System.out.println("   • Não requer configuração");
         
-        System.out.println("\n2. 🏢 Oracle Database");
+        System.out.println("\n2. Oracle Database");
         System.out.println("   • Persistência permanente");
         System.out.println("   • Dados mantidos entre execuções");
         System.out.println("   • Requer configuração de credenciais");
@@ -63,22 +63,22 @@ public class RestauranteFuncionariosApp {
         System.out.print("\nEscolha uma opção (1 ou 2): ");
         
         int opcao = scanner.nextInt();
-        scanner.nextLine(); // consume newline
+        scanner.nextLine();
         
         switch (opcao) {
             case 1:
                 repositoryType = RepositoryFactory.RepositoryType.IN_MEMORY;
-                System.out.println("✅ Modo selecionado: Banco em Memória\n");
+                System.out.println("Modo selecionado: Banco em Memória\n");
                 break;
             case 2:
                 repositoryType = RepositoryFactory.RepositoryType.ORACLE;
-                System.out.println("✅ Modo selecionado: Oracle Database");
-                System.out.println("⚠️  Certifique-se de ter configurado as variáveis de ambiente:");
+                System.out.println(" Modo selecionado: Oracle Database");
+                System.out.println("  Certifique-se de ter configurado as variáveis de ambiente:");
                 System.out.println("   ORACLE_USER=[SEU_RM]");
                 System.out.println("   ORACLE_PASSWORD=[SUA_SENHA]\n");
                 break;
             default:
-                System.out.println("⚠️  Opção inválida. Usando Banco em Memória por padrão.\n");
+                System.out.println("  Opção inválida. Usando Banco em Memória por padrão.\n");
                 repositoryType = RepositoryFactory.RepositoryType.IN_MEMORY;
         }
     }
@@ -100,10 +100,10 @@ public class RestauranteFuncionariosApp {
             
         } catch (RuntimeException e) {
             if (e.getMessage().contains("Credenciais")) {
-                System.err.println("\n❌ ERRO DE CONFIGURAÇÃO ORACLE:");
+                System.err.println("\n ERRO DE CONFIGURAÇÃO ORACLE:");
                 System.err.println("   Configure as variáveis de ambiente ORACLE_USER e ORACLE_PASSWORD");
                 System.err.println("   Consulte ORACLE_SETUP.md para instruções detalhadas");
-                System.err.println("\n🔄 Alternando para modo In-Memory...\n");
+                System.err.println("\n Alternando para modo In-Memory...\n");
                 
                 // Fallback para In-Memory
                 repositoryType = RepositoryFactory.RepositoryType.IN_MEMORY;
@@ -116,30 +116,30 @@ public class RestauranteFuncionariosApp {
 
     private void testarConexaoOracle() {
         try {
-            System.out.println("🔄 Testando conexão com Oracle Database...");
+            System.out.println(" Testando conexão com Oracle Database...");
             var departamentos = departamentoService.listarTodosDepartamentos();
-            System.out.println("✅ Conexão com Oracle estabelecida com sucesso!");
-            System.out.println("📊 Departamentos já cadastrados: " + departamentos.size());
+            System.out.println(" Conexão com Oracle estabelecida com sucesso!");
+            System.out.println(" Departamentos já cadastrados: " + departamentos.size());
             
             if (departamentos.isEmpty()) {
-                System.out.println("💡 Criando departamentos iniciais no Oracle...");
+                System.out.println("Criando departamentos iniciais no Oracle...");
                 criarDadosIniciais();
             }
             
         } catch (RuntimeException e) {
-            System.out.println("⚠️  Aviso: " + e.getMessage());
+            System.out.println("  Aviso: " + e.getMessage());
         }
     }
 
     private void criarDadosIniciais() {
         try {
-            System.out.println("🏗️  Criando departamentos iniciais...");
+            System.out.println("  Criando departamentos iniciais...");
             departamentoService.criarDepartamento("Cozinha", "Responsável pela preparação dos pratos");
             departamentoService.criarDepartamento("Atendimento", "Responsável pelo atendimento aos clientes");
             departamentoService.criarDepartamento("Administração", "Responsável pela gestão do restaurante");
-            System.out.println("✅ Departamentos iniciais criados com sucesso!\n");
+            System.out.println(" Departamentos iniciais criados com sucesso!\n");
         } catch (FuncionarioException e) {
-            System.out.println("ℹ️  Departamentos já existem no sistema.\n");
+            System.out.println("  Departamentos já existem no sistema.\n");
         }
     }
 
@@ -147,7 +147,7 @@ public class RestauranteFuncionariosApp {
         while (true) {
             exibirMenu();
             int opcao = scanner.nextInt();
-            scanner.nextLine(); // consume newline
+            scanner.nextLine(); 
             
             switch (opcao) {
                 case 1:
@@ -181,40 +181,40 @@ public class RestauranteFuncionariosApp {
                     if (isOracleMode()) {
                         demonstrarPersistencia();
                     } else {
-                        System.out.println("⚠️  Demonstração de persistência disponível apenas no modo Oracle.");
+                        System.out.println("  Demonstração de persistência disponível apenas no modo Oracle.");
                     }
                     break;
                 case 0:
-                    System.out.println("👋 Encerrando o sistema...");
+                    System.out.println(" Encerrando o sistema...");
                     if (isOracleMode()) {
-                        System.out.println("💾 Dados salvos permanentemente no Oracle Database");
+                        System.out.println(" Dados salvos permanentemente no Oracle Database");
                     } else {
-                        System.out.println("⚠️  Dados em memória serão perdidos");
+                        System.out.println("  Dados em memória serão perdidos");
                     }
                     return;
                 default:
-                    System.out.println("❌ Opção inválida! Tente novamente.\n");
+                    System.out.println(" Opção inválida! Tente novamente.\n");
             }
         }
     }
 
     private void exibirMenu() {
-        String modoAtual = isOracleMode() ? "🏢 Oracle Database" : "💾 In-Memory";
+        String modoAtual = isOracleMode() ? " Oracle Database" : " In-Memory";
         
         System.out.println("\n=== MENU PRINCIPAL (" + modoAtual + ") ===");
-        System.out.println("1.  📁 Cadastrar Departamento");
-        System.out.println("2.  📂 Listar Departamentos");
-        System.out.println("3.  👤 Cadastrar Funcionário");
-        System.out.println("4.  👥 Listar Funcionários");
-        System.out.println("5.  🔍 Buscar Funcionário por CPF");
-        System.out.println("6.  📈 Promover Funcionário");
-        System.out.println("7.  🔄 Transferir Funcionário");
-        System.out.println("8.  ❌ Demitir Funcionário");
-        System.out.println("9.  🚨 Demonstrar Tratamento de Exceções");
+        System.out.println("1.  Cadastrar Departamento");
+        System.out.println("2.  Listar Departamentos");
+        System.out.println("3.  Cadastrar Funcionário");
+        System.out.println("4.  Listar Funcionários");
+        System.out.println("5.  Buscar Funcionário por CPF");
+        System.out.println("6.  Promover Funcionário");
+        System.out.println("7.  Transferir Funcionário");
+        System.out.println("8.  Demitir Funcionário");
+        System.out.println("9.  Demonstrar Tratamento de Exceções");
         if (isOracleMode()) {
-            System.out.println("10. 💾 Demonstrar Persistência no Banco");
+            System.out.println("10.  Demonstrar Persistência no Banco");
         }
-        System.out.println("0.  🚪 Sair");
+        System.out.println("0.  Sair");
         System.out.print("Escolha uma opção: ");
     }
 
@@ -228,15 +228,15 @@ public class RestauranteFuncionariosApp {
             
             Departamento departamento = departamentoService.criarDepartamento(nome, descricao);
             String modo = isOracleMode() ? "Oracle" : "memória";
-            System.out.println("✅ Departamento salvo em " + modo + ": " + departamento.getNome());
+            System.out.println(" Departamento salvo em " + modo + ": " + departamento.getNome());
             if (isOracleMode()) {
                 System.out.println("   ID no banco: " + departamento.getId());
             }
             
         } catch (FuncionarioException e) {
-            System.err.println("❌ Erro: " + e.getMessage());
+            System.err.println(" Erro: " + e.getMessage());
         } catch (RuntimeException e) {
-            System.err.println("❌ Erro de persistência: " + e.getMessage());
+            System.err.println(" Erro de persistência: " + e.getMessage());
         }
     }
 
@@ -259,12 +259,12 @@ public class RestauranteFuncionariosApp {
                         dept.getId(), 
                         dept.getNome(), 
                         dept.getDescricao().length() > 30 ? dept.getDescricao().substring(0, 27) + "..." : dept.getDescricao(),
-                        dept.isAtivo() ? "✅ Ativo" : "❌ Inativo");
+                        dept.isAtivo() ? " Ativo" : " Inativo");
                 }
-                System.out.println("\n📊 Total: " + departamentos.size() + " departamentos");
+                System.out.println("\n Total: " + departamentos.size() + " departamentos");
             }
         } catch (RuntimeException e) {
-            System.err.println("❌ Erro ao listar: " + e.getMessage());
+            System.err.println(" Erro ao listar: " + e.getMessage());
         }
     }
 
@@ -300,18 +300,18 @@ public class RestauranteFuncionariosApp {
             );
             
             String modo = isOracleMode() ? "Oracle" : "memória";
-            System.out.println("✅ Funcionário salvo em " + modo + ": " + funcionario.getNome());
+            System.out.println(" Funcionário salvo em " + modo + ": " + funcionario.getNome());
             if (isOracleMode()) {
                 System.out.println("   ID no banco: " + funcionario.getId());
                 System.out.println("   CPF: " + funcionario.getCpf().getValorFormatado());
             }
             
         } catch (FuncionarioException e) {
-            System.err.println("❌ Erro: " + e.getMessage());
+            System.err.println(" Erro: " + e.getMessage());
         } catch (RuntimeException e) {
-            System.err.println("❌ Erro de persistência: " + e.getMessage());
+            System.err.println(" Erro de persistência: " + e.getMessage());
         } catch (Exception e) {
-            System.err.println("❌ Erro: " + e.getMessage());
+            System.err.println(" Erro: " + e.getMessage());
         }
     }
 
@@ -335,12 +335,12 @@ public class RestauranteFuncionariosApp {
                         func.getCpf().getValorFormatado(), 
                         func.getCargo(),
                         func.getSalario(),
-                        func.isAtivo() ? "✅ Ativo" : "❌ Inativo");
+                        func.isAtivo() ? " Ativo" : " Inativo");
                 }
-                System.out.println("\n📊 Total: " + funcionarios.size() + " funcionários");
+                System.out.println("\n Total: " + funcionarios.size() + " funcionários");
             }
         } catch (RuntimeException e) {
-            System.err.println("❌ Erro ao listar: " + e.getMessage());
+            System.err.println(" Erro ao listar: " + e.getMessage());
         }
     }
 
@@ -352,22 +352,22 @@ public class RestauranteFuncionariosApp {
             Funcionario funcionario = funcionarioService.buscarFuncionarioPorCpf(new Cpf(cpf));
             
             String local = isOracleMode() ? "Oracle" : "memória";
-            System.out.println("\n✅ Funcionário encontrado em " + local + ":");
+            System.out.println("\n Funcionário encontrado em " + local + ":");
             System.out.println("   ID: " + funcionario.getId());
             System.out.println("   Nome: " + funcionario.getNome());
             System.out.println("   CPF: " + funcionario.getCpf().getValorFormatado());
             System.out.println("   Email: " + funcionario.getEmail());
             System.out.println("   Cargo: " + funcionario.getCargo());
             System.out.println("   Salário: " + funcionario.getSalario());
-            System.out.println("   Status: " + (funcionario.isAtivo() ? "✅ Ativo" : "❌ Inativo"));
+            System.out.println("   Status: " + (funcionario.isAtivo() ? " Ativo" : " Inativo"));
             System.out.println("   Data Admissão: " + funcionario.getDataAdmissao());
                 
         } catch (FuncionarioException e) {
-            System.err.println("❌ " + e.getMessage());
+            System.err.println(" " + e.getMessage());
         } catch (RuntimeException e) {
-            System.err.println("❌ Erro de persistência: " + e.getMessage());
+            System.err.println(" Erro de persistência: " + e.getMessage());
         } catch (Exception e) {
-            System.err.println("❌ CPF inválido: " + e.getMessage());
+            System.err.println(" CPF inválido: " + e.getMessage());
         }
     }
 
@@ -391,17 +391,17 @@ public class RestauranteFuncionariosApp {
                 funcionarioId, novoCargo, new Salario(novoSalario));
             
             String modo = isOracleMode() ? "Oracle" : "memória";
-            System.out.println("✅ Funcionário promovido em " + modo + "!");
+            System.out.println(" Funcionário promovido em " + modo + "!");
             System.out.println("   Nome: " + funcionario.getNome());
             System.out.println("   Novo Cargo: " + funcionario.getCargo());
             System.out.println("   Novo Salário: " + funcionario.getSalario());
                 
         } catch (FuncionarioException e) {
-            System.err.println("❌ " + e.getMessage());
+            System.err.println(" " + e.getMessage());
         } catch (RuntimeException e) {
-            System.err.println("❌ Erro de persistência: " + e.getMessage());
+            System.err.println(" Erro de persistência: " + e.getMessage());
         } catch (Exception e) {
-            System.err.println("❌ Erro: " + e.getMessage());
+            System.err.println(" Erro: " + e.getMessage());
         }
     }
 
@@ -420,14 +420,14 @@ public class RestauranteFuncionariosApp {
             
             funcionario = funcionarioService.transferirFuncionario(funcionarioId, novoDepartamentoId);
             String modo = isOracleMode() ? "Oracle" : "memória";
-            System.out.println("✅ Funcionário transferido em " + modo + ": " + funcionario.getNome());
+            System.out.println(" Funcionário transferido em " + modo + ": " + funcionario.getNome());
             
         } catch (FuncionarioException e) {
-            System.err.println("❌ " + e.getMessage());
+            System.err.println(" " + e.getMessage());
         } catch (RuntimeException e) {
-            System.err.println("❌ Erro de persistência: " + e.getMessage());
+            System.err.println(" Erro de persistência: " + e.getMessage());
         } catch (Exception e) {
-            System.err.println("❌ Erro: " + e.getMessage());
+            System.err.println(" Erro: " + e.getMessage());
         }
     }
 
@@ -442,21 +442,21 @@ public class RestauranteFuncionariosApp {
             
             funcionarioService.demitirFuncionario(funcionarioId);
             String modo = isOracleMode() ? "Oracle" : "memória";
-            System.out.println("✅ Funcionário demitido em " + modo + ".");
+            System.out.println(" Funcionário demitido em " + modo + ".");
             
         } catch (FuncionarioException e) {
-            System.err.println("❌ " + e.getMessage());
+            System.err.println(" " + e.getMessage());
         } catch (RuntimeException e) {
-            System.err.println("❌ Erro de persistência: " + e.getMessage());
+            System.err.println(" Erro de persistência: " + e.getMessage());
         } catch (Exception e) {
-            System.err.println("❌ Erro: " + e.getMessage());
+            System.err.println(" Erro: " + e.getMessage());
         }
     }
 
     private void demonstrarTratamentoExcecoes() {
         System.out.println("\n=== DEMONSTRAÇÃO DO TRATAMENTO DE EXCEÇÕES ===");
         
-        System.out.println("\n1. 🔍 Tentativa de cadastrar funcionário com CPF inválido:");
+        System.out.println("\n1. Tentativa de cadastrar funcionário com CPF inválido:");
         try {
             funcionarioService.cadastrarFuncionario(
                 "Teste", 
@@ -467,54 +467,54 @@ public class RestauranteFuncionariosApp {
                 "dept-inexistente"
             );
         } catch (Exception e) {
-            System.out.println("   ❌ Exceção capturada: " + e.getMessage());
+            System.out.println("    Exceção capturada: " + e.getMessage());
         }
         
-        System.out.println("\n2. 🔍 Tentativa de buscar funcionário inexistente:");
+        System.out.println("\n2. Tentativa de buscar funcionário inexistente:");
         try {
             funcionarioService.buscarFuncionarioPorId("id-inexistente");
         } catch (FuncionarioException e) {
-            System.out.println("   ❌ Exceção capturada: " + e.getMessage());
+            System.out.println("    Exceção capturada: " + e.getMessage());
         }
         
-        System.out.println("\n3. 🔍 Tentativa de criar departamento com nome duplicado:");
+        System.out.println("\n3. Tentativa de criar departamento com nome duplicado:");
         try {
             departamentoService.criarDepartamento("Cozinha", "Teste duplicado");
         } catch (FuncionarioException e) {
-            System.out.println("   ❌ Exceção capturada: " + e.getMessage());
+            System.out.println("    Exceção capturada: " + e.getMessage());
         }
         
-        System.out.println("\n4. 🔍 Tentativa de criar funcionário com salário inválido:");
+        System.out.println("\n4. Tentativa de criar funcionário com salário inválido:");
         try {
             new Salario(-1000);
         } catch (Exception e) {
-            System.out.println("   ❌ Exceção capturada: " + e.getMessage());
+            System.out.println("  Exceção capturada: " + e.getMessage());
         }
         
-        System.out.println("\n✅ Demonstração concluída! Todas as exceções foram tratadas corretamente.");
+        System.out.println("\n Demonstração concluída! Todas as exceções foram tratadas corretamente.");
     }
 
     private void demonstrarPersistencia() {
         System.out.println("\n=== DEMONSTRAÇÃO DE PERSISTÊNCIA NO ORACLE ===");
-        System.out.println("🔍 Esta demonstração mostra que os dados estão persistidos no Oracle");
+        System.out.println("Esta demonstração mostra que os dados estão persistidos no Oracle");
         System.out.println("   e não são perdidos quando a aplicação é reiniciada.\n");
         
         try {
             var departamentos = departamentoService.listarTodosDepartamentos();
             var funcionarios = funcionarioService.listarFuncionariosAtivos();
             
-            System.out.println("📊 Dados persistidos no Oracle Database:");
+            System.out.println(" Dados persistidos no Oracle Database:");
             System.out.println("   • Departamentos: " + departamentos.size());
             System.out.println("   • Funcionários ativos: " + funcionarios.size());
             
             if (!departamentos.isEmpty()) {
-                System.out.println("\n📂 Departamentos no banco:");
+                System.out.println("\nDepartamentos no banco:");
                 departamentos.forEach(dept -> 
                     System.out.println("   • " + dept.getNome() + " (ID: " + dept.getId() + ")"));
             }
             
             if (!funcionarios.isEmpty()) {
-                System.out.println("\n👥 Funcionários no banco:");
+                System.out.println("\nFuncionários no banco:");
                 funcionarios.stream().limit(5).forEach(func -> 
                     System.out.println("   • " + func.getNome() + " - " + func.getCargo()));
                 
@@ -523,11 +523,11 @@ public class RestauranteFuncionariosApp {
                 }
             }
             
-            System.out.println("\n💡 Todos esses dados estão armazenados permanentemente no Oracle!");
+            System.out.println("\nTodos esses dados estão armazenados permanentemente no Oracle!");
             System.out.println("   Reinicie a aplicação para verificar que os dados persistem.");
             
         } catch (RuntimeException e) {
-            System.err.println("❌ Erro ao demonstrar persistência: " + e.getMessage());
+            System.err.println(" Erro ao demonstrar persistência: " + e.getMessage());
         }
     }
 }

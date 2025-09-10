@@ -21,10 +21,10 @@ public final class OracleConnectionManager {
         this.password = getEnvironmentVariable("ORACLE_PASSWORD", "");
         
         // Informar sobre a configuração
-        System.out.println("🔧 Oracle Connection Manager - Configuração:");
+        System.out.println("Oracle Connection Manager - Configuração:");
         System.out.println("   URL: " + url);
-        System.out.println("   User: " + (user.isEmpty() ? "⚠️  NÃO CONFIGURADO" : user));
-        System.out.println("   Password: " + (password.isEmpty() ? "⚠️  NÃO CONFIGURADO" : "✅ CONFIGURADO"));
+        System.out.println("   User: " + (user.isEmpty() ? "NÃO CONFIGURADO" : user));
+        System.out.println("   Password: " + (password.isEmpty() ? "NÃO CONFIGURADO" : "CONFIGURADO"));
         
         if (user.isEmpty() || password.isEmpty()) {
             System.out.println("\n💡 Configure as variáveis de ambiente:");
@@ -33,16 +33,16 @@ public final class OracleConnectionManager {
         }
         
         try {
-            // Carregar o driver Oracle (opcional no Java 6+, mas boa prática)
+            // Carregar o driver Oracle
             Class.forName("oracle.jdbc.driver.OracleDriver");
             
             // Inicializar tabelas na primeira conexão
             initializeTables();
             
         } catch (ClassNotFoundException e) {
-            System.out.println("⚠️  AVISO: Driver Oracle JDBC não encontrado no classpath");
-            System.out.println("   Baixe ojdbc.jar e adicione ao classpath para usar Oracle Database");
-            // Não falhar aqui, permitir que a aplicação continue
+            System.out.println("AVISO: Driver Oracle JDBC não encontrado no classpath");
+            System.out.println("Baixe ojdbc.jar e adicione ao classpath para usar Oracle Database");
+            // Não falha aqui, permite que a aplicação continue
         } catch (SQLException e) {
             throw new RuntimeException("Erro ao inicializar as tabelas do banco", e);
         }

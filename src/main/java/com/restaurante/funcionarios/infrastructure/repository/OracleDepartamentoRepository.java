@@ -108,7 +108,7 @@ public class OracleDepartamentoRepository implements DepartamentoRepository {
 
         } catch (SQLException e) {
             // Se houver funcionários vinculados, capturar erro de constraint
-            if (e.getErrorCode() == 2292) { // ORA-02292: integrity constraint violated
+            if (e.getErrorCode() == 2292) {
                 throw new RuntimeException("Não é possível excluir departamento com funcionários vinculados", e);
             }
             throw new RuntimeException("Erro ao deletar departamento: " + e.getMessage(), e);
